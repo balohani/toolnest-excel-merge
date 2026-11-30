@@ -1,5 +1,5 @@
 /*!
- * ToolNest Excel Merge (web) v1.0.0 - MIT License
+ * ToolNest Excel Merge (web) v1.1.0 - MIT License
  * https://github.com/balohani/toolnest-excel-merge
  *
  * Merges Excel (.xlsx/.xlsm) and CSV/TSV files - and every sheet inside them -
@@ -8,7 +8,7 @@
  *
  * Embed:
  *   <div id="toolnest-merge" data-lang="ko"></div>
- *   <script src="https://cdn.jsdelivr.net/gh/balohani/toolnest-excel-merge@v1.1.0/web/toolnest-merge.js"></script>
+ *   <script src="https://cdn.jsdelivr.net/gh/balohani/toolnest-excel-merge@main/web/toolnest-merge.js"></script>
  * ExcelJS is loaded from the same folder (vendor/exceljs.min.js) on first use.
  */
 (function () {
