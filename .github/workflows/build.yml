@@ -1,0 +1,35 @@
+name: Build Windows exe
+
+# Push a tag like v1.0.0 -> builds ToolNest-ExcelMerge.exe on Windows
+# and attaches it to a GitHub Release (that release page is the download link).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install openpyxl pyinstaller
+      - name: Test
+        run: python -I tests/test_merge.py
+      - name: Build
+        run: pyinstaller --noconfirm --onefile --windowed --name ToolNest-ExcelMerge app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ToolNest-ExcelMerge
+          path: dist/ToolNest-ExcelMerge.exe
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ToolNest-ExcelMerge.exe
