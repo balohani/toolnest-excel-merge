@@ -1,10 +1,11 @@
 name: Build Windows exe
 
-# Push a tag like v1.0.0 -> builds ToolNest-ExcelMerge.exe on Windows
-# and attaches it to a GitHub Release (that release page is the download link).
+# Every push to main (or a manual run) builds ToolNest-ExcelMerge.exe on Windows.
+# If merge_core.py's VERSION has no release yet, a release "vX.Y.Z" is created
+# with the exe attached. That release page is the blog's download link.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,14 +23,37 @@ jobs:
         run: pip install openpyxl pyinstaller
       - name: Test
         run: python -I tests/test_merge.py
+      - name: Read version
+        id: ver
+        shell: bash
+        run: echo "v=$(python -c 'import merge_core; print(merge_core.VERSION)')" >> "$GITHUB_OUTPUT"
       - name: Build
         run: pyinstaller --noconfirm --onefile --windowed --name ToolNest-ExcelMerge app.py
       - uses: actions/upload-artifact@v4
         with:
           name: ToolNest-ExcelMerge
           path: dist/ToolNest-ExcelMerge.exe
+      - name: Check if release exists
+        id: rel
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.ver.outputs.v }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: steps.rel.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: ToolNest Excel Merge v${{ steps.ver.outputs.v }}
           files: dist/ToolNest-ExcelMerge.exe
+          body: |
+            Merge multiple Excel/CSV files and sheets into one. Free, offline, Windows 10/11.
+            엑셀·CSV 여러 파일 합치기 / Excel・CSVファイル結合
+
+            Download **ToolNest-ExcelMerge.exe** below and run it. No install needed.
+            If Windows shows "Windows protected your PC", click More info → Run anyway.

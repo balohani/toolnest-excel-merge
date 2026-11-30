@@ -16,7 +16,7 @@ Columns are matched **by header name**, so files with different column orders li
 - 100% offline — nothing is uploaded
 
 ## Download
-See **Releases** → `ToolNest-ExcelMerge.exe`.
+See **[Releases](https://github.com/balohani/toolnest-excel-merge/releases/latest)** → `ToolNest-ExcelMerge.exe`.
 
 Windows may show "Windows protected your PC" because the app is new and unsigned.
 Click **More info → Run anyway**. The full source code is in this repository.
