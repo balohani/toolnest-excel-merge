@@ -7,7 +7,7 @@
  * browser: files are never uploaded.
  *
  * Embed:
- *   <div id="toolnest-merge" data-lang="ko"></div>
+ *   <div id="toolnest-merge" data-lang="ko"></div>   (data-hide-title="1" hides the built-in title)
  *   <script src="https://cdn.jsdelivr.net/gh/balohani/toolnest-excel-merge@main/web/toolnest-merge.js"></script>
  * ExcelJS is loaded from the same folder (vendor/exceljs.min.js) on first use.
  */
@@ -465,7 +465,7 @@
       document.head.appendChild(st);
     }
     var box = el("div", "tnm");
-    box.appendChild(el("p", "tnm-t", t.ui_title));
+    if (root.getAttribute("data-hide-title") !== "1") box.appendChild(el("p", "tnm-t", t.ui_title));
 
     var drop = el("div", "tnm-drop");
     drop.appendChild(el("p", null, t.ui_drop));
