@@ -15,7 +15,21 @@ Columns are matched **by header name**, so files with different column orders li
 - Korean / English / Japanese UI (auto from Windows language)
 - 100% offline — nothing is uploaded
 
-## Download
+## Use it in your browser (no install)
+The `web/` folder is a browser version with the same features. Files are read and merged
+inside the browser and never uploaded. Embed it anywhere:
+
+```html
+<div id="toolnest-merge" data-lang="ko"></div>
+<script src="https://cdn.jsdelivr.net/gh/balohani/toolnest-excel-merge@main/web/toolnest-merge.js"></script>
+```
+`data-lang`: `ko`, `en` or `ja`. Uses [ExcelJS](https://github.com/exceljs/exceljs) (MIT), bundled in `web/vendor/`.
+
+## Sample files
+`samples/` has a deliberately messy test set (title rows, different column orders, totals,
+CP949 / Shift_JIS CSV). Merging it should give 16 rows and 5 excluded rows.
+
+## Download (Windows app)
 See **[Releases](https://github.com/balohani/toolnest-excel-merge/releases/latest)** → `ToolNest-ExcelMerge.exe`.
 
 Windows may show "Windows protected your PC" because the app is new and unsigned.

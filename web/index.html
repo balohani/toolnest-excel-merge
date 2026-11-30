@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToolNest Excel Merge (web)</title>
+<style>
+  body{margin:0;padding:24px 14px;background:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Hiragino Sans","Noto Sans CJK KR",sans-serif}
+  .lang{max-width:720px;margin:0 auto 12px;text-align:right;font-size:13px}
+  .lang a{color:#2563eb;margin-left:10px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="lang"><a href="?lang=ko">한국어</a><a href="?lang=en">English</a><a href="?lang=ja">日本語</a></div>
+<div id="toolnest-merge"></div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    var lang = q || (navigator.language || "en").slice(0, 2);
+    document.getElementById("toolnest-merge").setAttribute("data-lang", lang);
+    document.documentElement.lang = lang;
+  })();
+</script>
+<script src="toolnest-merge.js"></script>
+</body>
+</html>
